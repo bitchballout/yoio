@@ -3,14 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yoio</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#f8fafc}main{text-align:center;padding:2rem}h1{font-size:4rem;margin:0}p{opacity:.85}</style>
+<meta name="description" content="yoio — utilitários JavaScript pequenos, sem dependências, com documentação e playground interativo.">
+<title>yoio — utilitários JavaScript</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#141b33;--line:#2a3560;--text:#f4f6ff;--muted:#b9c2e0;--accent:#f7df1e;--accent2:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#26356e,var(--bg));color:var(--text);line-height:1.6}
+a{color:var(--accent2)}header,main,footer{max-width:980px;margin:auto;padding:24px}
+header{padding-top:64px}.badge{display:inline-block;background:var(--accent);color:#111;font-weight:700;border-radius:999px;padding:2px 12px}
+h1{font-size:clamp(3rem,10vw,6rem);line-height:1;margin:16px 0 8px;letter-spacing:-.04em}h1 span{color:var(--accent)}
+.lead{font-size:1.25rem;color:var(--muted);max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--accent);color:#111;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:10px}.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+section{margin:40px 0}h2{font-size:2rem;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-top:0}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}pre{background:#070b18;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
+pre code{color:#dbeafe}label{display:block;font-weight:600;margin:12px 0 6px}input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1020;color:var(--text);font:inherit}
+output{display:block;margin-top:10px;background:#070b18;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;word-break:break-word}
+button{font:inherit;font-weight:700;background:var(--accent);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.bar{height:14px;background:#0b1020;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--accent);width:50%;transition:width .15s}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}footer{color:var(--muted);border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
+<header>
+<span class="badge">JavaScript · sem dependências</span>
+<h1>yoio<span>.</span></h1>
+<p class="lead">Uma coleção pequena e legível de utilitários JavaScript para tarefas do dia a dia: transformar texto, limitar números, remover duplicados, formatar tamanhos e controlar a frequência de chamadas.</p>
+<div class="actions">
+<a class="btn" href="#playground">Testar no playground</a>
+<a class="btn alt" href="https://github.com/bitchballout/yoio">Ver o código no GitHub</a>
+</div>
+</header>
 <main>
-<h1>yoio</h1>
-<p id="msg">yoio.js.org</p>
+<section>
+<h2>Por que o yoio?</h2>
+<div class="grid">
+<article class="card"><h3>Direto ao ponto</h3><p>Cada função faz uma coisa só, tem nome previsível e pode ser lida em segundos — sem mágica e sem framework.</p></article>
+<article class="card"><h3>Sem dependências</h3><p>JavaScript puro, usando apenas recursos padrão da linguagem e do navegador, como <code>String.normalize</code>, <code>Set</code> e <code>setTimeout</code>.</p></article>
+<article class="card"><h3>Testável aqui</h3><p>As funções documentadas abaixo estão carregadas nesta página em <code>window.yoio</code>. Abra o console do navegador e experimente.</p></article>
+</div>
+</section>
+<section>
+<h2>Uso rápido</h2>
+<pre><code>yoio.slugify('Olá, Mundo JavaScript!');
+// 'ola-mundo-javascript'
+
+yoio.clamp(120, 0, 100);
+// 100
+
+yoio.unique([1, 2, 2, 3, 1]);
+// [1, 2, 3]
+
+yoio.formatBytes(1536);
+// '1.5 KB'
+
+const salvar = yoio.debounce(() =&gt; console.log('salvo!'), 300);
+salvar(); salvar(); salvar(); // executa uma vez, após 300 ms</code></pre>
+</section>
+<section id="playground">
+<h2>Playground interativo</h2>
+<p>Estes exemplos executam o código real do yoio no seu navegador:</p>
+<div class="grid">
+<article class="card">
+<h3><code>yoio.slugify(texto)</code></h3>
+<p>Remove acentos e gera um slug seguro para URLs.</p>
+<label for="slug-in">Texto</label>
+<input id="slug-in" value="Olá, Mundo JavaScript!">
+<output id="slug-out"></output>
+</article>
+<article class="card">
+<h3><code>yoio.clamp(n, 0, 100)</code></h3>
+<p>Limita um número ao intervalo de 0 a 100.</p>
+<label for="clamp-in">Valor: <span id="clamp-raw">120</span></label>
+<input id="clamp-in" type="range" min="-50" max="150" value="120">
+<div class="bar"><i id="clamp-bar"></i></div>
+<output id="clamp-out"></output>
+</article>
+<article class="card">
+<h3><code>yoio.unique(lista)</code></h3>
+<p>Remove itens duplicados, mantendo a primeira ocorrência.</p>
+<label for="unique-in">Itens separados por vírgula</label>
+<input id="unique-in" value="js, css, js, html, css">
+<output id="unique-out"></output>
+</article>
+<article class="card">
+<h3><code>yoio.formatBytes(bytes)</code></h3>
+<p>Formata um tamanho em bytes de forma legível.</p>
+<label for="bytes-in">Bytes</label>
+<input id="bytes-in" type="number" min="0" value="1536">
+<output id="bytes-out"></output>
+</article>
+<article class="card">
+<h3><code>yoio.debounce(fn, 500)</code></h3>
+<p>Clique várias vezes rápido: a função só executa 500 ms após o último clique.</p>
+<button id="debounce-btn" type="button">Clicar</button>
+<output id="debounce-out">cliques: 0 · execuções: 0</output>
+</article>
+<article class="card">
+<h3><code>yoio.greet(nome)</code></h3>
+<p>Uma saudação simples, com nome padrão quando ele vem vazio.</p>
+<label for="greet-in">Seu nome</label>
+<input id="greet-in" value="dev">
+<output id="greet-out"></output>
+</article>
+</div>
+</section>
+<section>
+<h2>Referência da API</h2>
+<table>
+<thead><tr><th>Função</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+<tbody>
+<tr><td><code>slugify(texto)</code></td><td>Converte texto em slug para URL, sem acentos.</td><td><code>slugify('Ação e Reação')</code> → <code>'acao-e-reacao'</code></td></tr>
+<tr><td><code>clamp(n, min, max)</code></td><td>Limita <code>n</code> ao intervalo fechado.</td><td><code>clamp(-5, 0, 10)</code> → <code>0</code></td></tr>
+<tr><td><code>unique(lista)</code></td><td>Retorna a lista sem duplicados.</td><td><code>unique(['a','a','b'])</code> → <code>['a','b']</code></td></tr>
+<tr><td><code>formatBytes(bytes)</code></td><td>Formata bytes em B, KB, MB, GB ou TB.</td><td><code>formatBytes(1048576)</code> → <code>'1 MB'</code></td></tr>
+<tr><td><code>debounce(fn, espera)</code></td><td>Adia a execução até parar de ser chamado.</td><td>Busca enquanto digita, salvar rascunho.</td></tr>
+<tr><td><code>greet(nome)</code></td><td>Retorna uma saudação em português.</td><td><code>greet('Ana')</code> → <code>'Olá, Ana!'</code></td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Código-fonte</h2>
+<p>O projeto é aberto e o código desta página — incluindo a implementação completa das funções acima — está no repositório <a href="https://github.com/bitchballout/yoio">github.com/bitchballout/yoio</a>. Sugestões e correções são bem-vindas por issues e pull requests.</p>
+</section>
 </main>
-<script>document.getElementById('msg').textContent='yoio.js.org';</script>
+<footer>yoio — utilitários JavaScript · <a href="https://yoio.js.org">yoio.js.org</a></footer>
+<script>
+'use strict';
+const yoio = {
+  slugify(text) {
+    return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  },
+  clamp(value, min, max) {
+    return Math.min(max, Math.max(min, Number(value)));
+  },
+  unique(list) {
+    return [...new Set(list)];
+  },
+  formatBytes(bytes) {
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let size = Math.max(0, Number(bytes) || 0);
+    let unit = 0;
+    while (size >= 1024 && unit < units.length - 1) { size /= 1024; unit += 1; }
+    return (unit === 0 ? size : Number(size.toFixed(1))) + ' ' + units[unit];
+  },
+  debounce(fn, wait = 300) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), wait);
+    };
+  },
+  greet(name) {
+    const clean = String(name || '').trim();
+    return 'Olá, ' + (clean || 'mundo') + '!';
+  }
+};
+window.yoio = yoio;
+
+const $ = (id) => document.getElementById(id);
+const renderSlug = () => { $('slug-out').textContent = yoio.slugify($('slug-in').value) || '(vazio)'; };
+const renderClamp = () => {
+  const raw = Number($('clamp-in').value);
+  const value = yoio.clamp(raw, 0, 100);
+  $('clamp-raw').textContent = raw;
+  $('clamp-out').textContent = 'clamp(' + raw + ', 0, 100) = ' + value;
+  $('clamp-bar').style.width = value + '%';
+};
+const renderUnique = () => {
+  const items = $('unique-in').value.split(',').map((s) => s.trim()).filter(Boolean);
+  $('unique-out').textContent = JSON.stringify(yoio.unique(items));
+};
+const renderBytes = () => { $('bytes-out').textContent = yoio.formatBytes($('bytes-in').value); };
+const renderGreet = () => { $('greet-out').textContent = yoio.greet($('greet-in').value); };
+let clicks = 0;
+let runs = 0;
+const renderDebounce = () => {
+  $('debounce-out').textContent = 'cliques: ' + clicks + ' · execuções: ' + runs;
+};
+const debouncedRun = yoio.debounce(() => { runs += 1; renderDebounce(); }, 500);
+$('slug-in').addEventListener('input', renderSlug);
+$('clamp-in').addEventListener('input', renderClamp);
+$('unique-in').addEventListener('input', renderUnique);
+$('bytes-in').addEventListener('input', renderBytes);
+$('greet-in').addEventListener('input', renderGreet);
+$('debounce-btn').addEventListener('click', () => { clicks += 1; renderDebounce(); debouncedRun(); });
+renderSlug(); renderClamp(); renderUnique(); renderBytes(); renderGreet(); renderDebounce();
+</script>
 </body>
 </html>
